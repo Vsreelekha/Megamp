@@ -1,0 +1,18 @@
+Megamp — Battery Warranty Claims Dashboard: Notes
+
+1. What I'd add with more time
+-------------------------------
+- Persistence & backend integration: Connect the dashboard to a REST API backed by PostgreSQL (per proposal.pdf) with loading/error states and optimistic or confirmed updates, rather than an in-memory array.
+- Pagination & sorting: Add server-side or client-side sorting (e.g., by date, claim number, city, or status) and pagination so the table scales beyond a small sample dataset.
+- Claim detail view & remarks: Add a slide-over drawer or modal showing battery manufacturing metadata, full claim_status_history timeline, and an optional/required remarks input when advancing, approving, or rejecting a claim.
+- Role-based UI: Hide or disable workflow actions based on the authenticated user's role (Viewer, Technician, Approver, Admin) while keeping strict enforcement in the API.
+- Date range filters: Allow filtering claims by raised date (e.g., start/end date inputs or quick presets like Last 7 Days / Last 30 Days).
+- CSV export: Export the currently filtered view to CSV for field operations and reporting.
+- Validation & confirmation: Validate state transitions and require confirmation (or a short reason) for terminal actions like Approve/Reject.
+- Unit & integration tests: Add automated tests for filtering logic, state transition rules (STATUS_FLOW), HTML escaping, and DOM updates.
+- Accessibility audit: Run axe/Lighthouse checks, verify keyboard navigation order, screen-reader announcements (live regions on status updates), and WCAG AA contrast across all states.
+
+2. AI tools used
+----------------
+- Google Antigravity (AI coding assistant) was used to generate and refine the dashboard code (index.html), the one-page architecture proposal (proposal.pdf), and these notes.
+- I reviewed the generated code, styling, data model, and workflow logic to ensure everything works as specified and that I understand every part of the implementation.
